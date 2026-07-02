@@ -27,7 +27,7 @@ jobs:
 
     - name: Build with PyInstaller
       run: |
-        pyinstaller --onefile --windowed app.py
+        pyinstaller --onefile --windowed --hidden-import="selenium.webdriver.chrome.webdriver" --hidden-import="selenium.webdriver.chrome.service" app.py
 
     - name: Upload Executable Artifact
       uses: actions/upload-artifact@v4
